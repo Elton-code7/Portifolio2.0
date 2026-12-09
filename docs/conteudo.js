@@ -170,6 +170,9 @@ const PROJECTS = [
     "imageAlt": "Print do site"
   }
 }];
-const LANGUAGES = {level:'',note:''};
+const LANGUAGES = {level:"A1",note:"Habilidades básicas de leitura e escrita; aprimoramento ativo da conversação.",
+"_en": {"note":" Basic reading and writing skills; actively improving conversation."},
+"_source": {"note":"Habilidades básicas de leitura e escrita; aprimoramento ativo da conversação."},
+};
 const CERTIFICATES = [];
 const CODES = [];
