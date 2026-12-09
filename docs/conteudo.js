@@ -177,6 +177,52 @@ const PROJECTS = [
   "_source": {
     "imageAlt": "Print do site"
   }
+},
+{
+  "id": "es-portfolio",
+  "title": "ES Portfólio",
+  "description": "",
+  "details": [],
+  "technologies": [
+    {
+      "name": "HTML",
+      "icon": "assets/tools/nova-ferramenta-8e8d6b79-f5a2-4bd2-a9bd-b06115cf0849.svg"
+    },
+    {
+      "name": "CSS",
+      "icon": "assets/tools/nova-ferramenta-9cd36433-7e51-4508-9876-1efcc615ff82.svg"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "assets/tools/nova-ferramenta-e3f173c5-9a18-4f68-a92e-39f73e8aaeb8.svg"
+    },
+    {
+      "name": "GitHub",
+      "icon": "assets/tools/nova-ferramenta-5c938410-02b8-4384-a912-d06b84d450b5.svg"
+    },
+    {
+      "name": "Git",
+      "icon": "assets/tools/nova-ferramenta-50c3b5b6-9aa8-4003-9751-2b3639f31f6b.svg"
+    },
+    {
+      "name": "Claude",
+      "icon": "assets/tools/nova-ferramenta-46dd44bd-ed1a-430a-87cc-23b24878e668.svg"
+    },
+    {
+      "name": "Codex",
+      "icon": "assets/tools/nova-ferramenta-146f451c-1836-4062-8122-96e5dac459d6.svg"
+    },
+    {
+      "name": "Cloudflare",
+      "icon": "assets/tools/nova-ferramenta-49d44fef-e633-47b6-825c-1abddd390aaf.svg"
+    }
+  ],
+  "image": "assets/projects/es-portfolio-4ead8cba-1430-4498-a5f3-fe9d767f3342.png",
+  "imageAlt": "Print do site",
+  "site": "https://elton-code7.github.io/Portifolio2.0/",
+  "github": "https://github.com/Elton-code7/Portifolio2.0",
+  "imageWidth": 1903,
+  "imageHeight": 988
 }];
 const LANGUAGES = {level:"A1",note:"Habilidades básicas de leitura e escrita; aprimoramento ativo da conversação.",
 "_en": {"note":" Basic reading and writing skills; actively improving conversation."},
