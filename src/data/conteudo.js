@@ -183,4 +183,53 @@ const LANGUAGES = {level:"A1",note:"Habilidades básicas de leitura e escrita; a
 "_source": {"note":"Habilidades básicas de leitura e escrita; aprimoramento ativo da conversação."},
 };
 const CERTIFICATES = [];
-const CODES = [];
+const CODES = [
+  {
+    "_en": {
+      "description": "A Java application for managing tasks with priorities, deadlines, a controlled lifecycle, and automatic background reminders. Demonstrates how Java's built-in features and good software architecture can solve real-world problems without relying on frameworks.",
+      "title": "Task Manager in Java"
+    },
+    "_source": {
+      "description": "Aplicação Java para gerenciar tarefas com prioridades, prazos, ciclo de vida controlado e lembretes automáticos em segundo plano. Mostra como recursos nativos do Java e boa arquitetura resolvem problemas reais sem depender de frameworks.",
+      "title": "Gerenciador de Tarefas em Java"
+    },
+    "id": "d5d37c77-4496-4e0e-9280-4183ece98907",
+    "title": "Gerenciador de Tarefas em Java",
+    "description": "Aplicação Java para gerenciar tarefas com prioridades, prazos, ciclo de vida controlado e lembretes automáticos em segundo plano. Mostra como recursos nativos do Java e boa arquitetura resolvem problemas reais sem depender de frameworks.",
+    "language": "Java 21",
+    "github": "https://github.com/Elton-code7/Gerenciador-de-Tarefas-em-Java",
+    "image": "assets/codes/ba09557d-10ea-4c05-aab2-c832bb292fe4.png",
+    "technologies": [
+      "Maven"
+    ],
+    "published": true
+  },
+  {
+    "_en": {
+      "description": "An educational API project that receives a text command or audio file, interprets the user's intent using AI, executes Java-based tools, and retrieves or records income and expenses. All monetary values are represented in Brazilian reais (BRL).\nThis is a completely independent project based on a DIO.me assignment. DIO.me also provided a starter repository and the code examples used in the lessons.\nThe application is an API designed to be accessed through curl, Postman, or another HTTP client. It does not include a web interface.\nThere is no bank integration, payment processing, or actual money transfer. All transactions are personal budget records.",
+      "title": "Budget Management API"
+    },
+    "_source": {
+      "description": "API de estudo que recebe um comando em texto ou um arquivo de áudio, interpreta a intenção com IA, executa ferramentas Java e consulta ou registra receitas e despesas. O dinheiro é representado em reais (BRL). Não há conexão bancária, pagamento nem transferência real: são registros de orçamento pessoal.\n\nEste é um projeto completo e independente, criado a partir do enunciado da atividade da Dio.me. Ela também forneceu repositório-base e os códigos das aulas foram fornecido.s A aplicação é uma API; use curl, Postman ou outro cliente HTTP. Não inclui interface web.",
+      "title": "API de Orcamento"
+    },
+    "id": "78f230e5-a8b1-430b-9928-e97583cc743e",
+    "title": "API de Orcamento",
+    "description": "API de estudo que recebe um comando em texto ou um arquivo de áudio, interpreta a intenção com IA, executa ferramentas Java e consulta ou registra receitas e despesas. O dinheiro é representado em reais (BRL). Não há conexão bancária, pagamento nem transferência real: são registros de orçamento pessoal.\n\nEste é um projeto completo e independente, criado a partir do enunciado da atividade da Dio.me. Ela também forneceu repositório-base e os códigos das aulas foram fornecido.s A aplicação é uma API; use curl, Postman ou outro cliente HTTP. Não inclui interface web.",
+    "language": "Java 21",
+    "github": "https://github.com/Elton-code7/API-de-Orcamento",
+    "image": "assets/codes/9051b802-3f3a-4215-84c4-af903ab7b5e8.png",
+    "technologies": [
+      "Spring Boot 3.5.7",
+      "Spring AI 1.1.0",
+      "OpenAI",
+      "Spring Web + Bean Validation",
+      "Spring Security",
+      "Spring Data JPA + H2",
+      "Flyway",
+      "Maven + JUnit 5 + MockMvc",
+      "Docker Compose"
+    ],
+    "published": true
+  }
+];
