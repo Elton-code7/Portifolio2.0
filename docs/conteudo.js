@@ -1,7 +1,25 @@
 // Conteúdo administrado pelo painel. As coleções começam vazias.
 const PORTFOLIO_HOME = 'Portfólio ES.html';
 const ABOUT = {lead:'Sou Elton Silva.', paragraphs:[], _en:{lead:"I'm Elton Silva."}, _source:{lead:'Sou Elton Silva.'}};
-const EDUCATION = [];
+const EDUCATION = [
+  {
+    "institution": "Universidade Estadual Norte Paranaense - UENP",
+    "course": "Sistemas da Informação",
+    "period": "Jan 2026  -  Dez 2029",
+    "note": "Em andamento",
+    "logo": "assets/education/universidade-estadual-norte-paranaense-uenp-ec61c7b1-4528-48bc-9f67-ec8af15cacca.png",
+    "_en": {
+      "course": "Information Systems",
+      "period": "Jan 2026  - Dec 2029",
+      "note": "In progress"
+    },
+    "_source": {
+      "course": "Sistemas da Informação",
+      "period": "Jan 2026  -  Dez 2029",
+      "note": "Em andamento"
+    }
+  }
+];
 const TOOLS = [
   {
     "name": "JavaScript",
