@@ -189,8 +189,19 @@ const CERTIFICATES = [
     "institution": "Dio.me",
     "date": "2026-11-22",
     "description": "",
-    "image": "",
+    "image": "assets/certificates/369b91a7-6893-4b14-9fcf-1ddecee1c66c.png",
     "document": "assets/certificates/17d9d6f7-6531-49a5-b1ad-1e1a0f791ffd.pdf",
+    "validation": "",
+    "published": true
+  },
+  {
+    "id": "98e084ff-d606-4209-a34f-22e22b42df00",
+    "title": "Fundamentos em Python",
+    "institution": "Voitto",
+    "date": "2026-08-30",
+    "description": "",
+    "image": "assets/certificates/3cb55791-55f6-4c8c-a47d-56b56ab52db8.png",
+    "document": "assets/certificates/ac69cdc2-b0b2-4d68-a223-a07d7d8ef1b4.pdf",
     "validation": "",
     "published": true
   }
