@@ -1,6 +1,14 @@
 // Conteúdo administrado pelo painel. As coleções começam vazias.
 const PORTFOLIO_HOME = 'Portfólio ES.html';
-const ABOUT = {lead:'Sou Elton Silva.', paragraphs:[], _en:{lead:"I'm Elton Silva."}, _source:{lead:'Sou Elton Silva.'}};
+const ABOUT = {lead:"Sou Elton.", paragraphs:[
+  "Sou estudante de Sistemas de Informação, com interesse crescente na área de Segurança da Informação. Utilizo Linux diariamente como sistema principal, o que me deu familiaridade prática com terminal, permissões e administração básica.",
+  "Estou em fase de aprendizado ativo, buscando construir uma base sólida em redes, sistemas operacionais e fundamentos de segurança, com o objetivo de seguir carreira em CyberSecurity.",
+  "Aberto a oportunidades de estágio, projetos e conexões com profissionais da área."
+], _en:{lead:"I'm Elton.",
+"paragraphs": ["I am an Information Systems student with a growing interest in Information Security. I use Linux daily as my primary operating system, which has given me practical experience with the terminal, permissions, and basic system administration.","I am actively learning and working to build a solid foundation in networking, operating systems, and security fundamentals, with the goal of pursuing a career in Cybersecurity.","Open to internship opportunities, projects, and connecting with professionals in the field."],
+}, _source:{lead:"Sou Elton.",
+"paragraphs": ["Sou estudante de Sistemas de Informação, com interesse crescente na área de Segurança da Informação. Utilizo Linux diariamente como sistema principal, o que me deu familiaridade prática com terminal, permissões e administração básica.","Estou em fase de aprendizado ativo, buscando construir uma base sólida em redes, sistemas operacionais e fundamentos de segurança, com o objetivo de seguir carreira em CyberSecurity.","Aberto a oportunidades de estágio, projetos e conexões com profissionais da área."],
+}};
 const EDUCATION = [
   {
     "institution": "Universidade Estadual Norte Paranaense - UENP",
