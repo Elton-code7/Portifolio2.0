@@ -74,7 +74,7 @@ const TOOLS = [
   {
     "name": "GitHub",
     "icon": "assets/tools/nova-ferramenta-5c938410-02b8-4384-a912-d06b84d450b5.svg",
-    "color": "#1f1e20",
+    "color": "#4f4f4f",
     "monochrome": false
   },
   {
