@@ -182,7 +182,19 @@ const LANGUAGES = {level:"A1",note:"Habilidades básicas de leitura e escrita; a
 "_en": {"note":" Basic reading and writing skills; actively improving conversation."},
 "_source": {"note":"Habilidades básicas de leitura e escrita; aprimoramento ativo da conversação."},
 };
-const CERTIFICATES = [];
+const CERTIFICATES = [
+  {
+    "id": "843ab5b8-f3a2-4be9-9b99-57a4586f56b4",
+    "title": "CI&T - Java AI Copilot",
+    "institution": "Dio.me",
+    "date": "2026-11-22",
+    "description": "",
+    "image": "",
+    "document": "assets/certificates/17d9d6f7-6531-49a5-b1ad-1e1a0f791ffd.pdf",
+    "validation": "",
+    "published": true
+  }
+];
 const CODES = [
   {
     "_en": {
