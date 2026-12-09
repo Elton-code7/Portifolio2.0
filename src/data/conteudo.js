@@ -72,15 +72,85 @@ const TOOLS = [
 ];
 const PROJECTS = [
 {
-  "id": "novo-projeto",
-  "title": "Novo projeto",
-  "description": "",
-  "details": [],
-  "technologies": [],
-  "image": "",
-  "imageAlt": "",
-  "site": "",
-  "github": ""
+  "id": "seven-puzzles",
+  "title": "Seven Puzzles",
+  "description": "Seven Puzzles é um quiz de lógica e circuitos digitais pensado para uso em sala de aula.",
+  "details": [
+    {
+      "heading": "Sobre o projeto",
+      "text": "Quiz de lógica e circuitos digitais para jogar em sala de aula, com perguntas no celular, placar ao vivo e controle pelo professor. A interface inclui um guia de portas lógicas, entrada por código ou QR code, três modos de competição e um simulador que funciona sem criar sala.",
+      "_en": {
+        "heading": "About the projects",
+        "text": "A classroom quiz on logic and digital circuits, with questions answered on phones, a live scoreboard, and teacher controls. The interface includes a logic gate guide, access by code or QR code, three competition modes, and a simulator that works without creating a room."
+      },
+      "_source": {
+        "heading": "Sobre o projeto",
+        "text": ""
+      }
+    },
+    {
+      "heading": "Como funciona",
+      "text": "Seis categorias, com níveis fácil e médio.\n90 segundos por pergunta, avanço individual e explicação após a resposta.\nPlacar calculado, pausa e retomada com preservação do tempo.\nHistórico de questões que impede repetições na mesma disputa, conforme o modo.\nPainel do professor com configuração da sala, distribuição de equipes, remoções e exportação CSV.\nAcompanhamento dos participantes ativos por espectadores, sem controles administrativos. Participantes organizados por equipe e por nome nas telas de acompanhamento e do administrador, com identificação da sua equipe e aviso personalizado de vitória.\nModo teste com consulta por número e simulação completa das competições.",
+      "_en": {
+        "heading": "How it works",
+        "text": "Six categories, with easy and medium difficulty levels.\n90 seconds per question, individual progression, and an explanation after each answer.\nAutomatically calculated scoreboard, pause and resume functionality with time preservation.\nQuestion history that prevents repetitions within the same competition, according to the selected mode.\nTeacher dashboard with room configuration, team distribution, participant removal, and CSV export.\nActive participant monitoring by spectators, without administrative controls.\nParticipants organized by team and alphabetically by name on monitoring and administrator screens, with team identification and personalized victory notifications.\nTest mode with lookup by number and full simulation of competitions."
+      },
+      "_source": {
+        "heading": "Como funciona",
+        "text": "Seis categorias, com níveis fácil e médio.\n90 segundos por pergunta, avanço individual e explicação após a resposta.\nPlacar calculado, pausa e retomada com preservação do tempo.\nHistórico de questões que impede repetições na mesma disputa, conforme o modo.\nPainel do professor com configuração da sala, distribuição de equipes, remoções e exportação CSV.\nAcompanhamento dos participantes ativos por espectadores, sem controles administrativos. Participantes organizados por equipe e por nome nas telas de acompanhamento e do administrador, com identificação da sua equipe e aviso personalizado de vitória.\nModo teste com consulta por número e simulação completa das competições."
+      }
+    },
+    {
+      "heading": "Modos de Competição",
+      "text": "Individual  -  Cada participante responde a 7 perguntas, sem equipe.\tPontos e acertos definem o vencedor. Persistindo o empate, os líderes recebem uma pergunta média adicional por rodada.\nEm grupo  -  A equipe soma os pontos de seus integrantes em 7 perguntas por pessoa. A equipe vencedora avança a uma final individual de 6 médias, iniciada somente após autorização do professor.\nCompetição entre grupos  -  Primeira rodada com 7 perguntas por pessoa; seguintes com 2, uma fácil e uma média. dA pior equipe é eliminada a cada rodada, até restar uma. Não há final individual.",
+      "_en": {
+        "text": "Individual – Each participant answers 7 questions without being part of a team. Points and correct answers determine the winner. If a tie persists, the leading participants receive one additional medium-difficulty question per round.\n\nGroup Mode – Each team accumulates the points earned by its members over 7 questions per person. The winning team advances to an individual final consisting of 6 medium-difficulty questions, which begins only after the teacher's authorization.\n\nCompetition Between Groups – The first round consists of 7 questions per person. Each subsequent round consists of 2 questions per person: one easy and one medium-difficulty question. The lowest-scoring team is eliminated in each round until only one team remains. There is no individual final.",
+        "heading": "Competition modes"
+      },
+      "_source": {
+        "text": "Individual  -  Cada participante responde a 7 perguntas, sem equipe.\tPontos e acertos definem o vencedor. Persistindo o empate, os líderes recebem uma pergunta média adicional por rodada.\nEm grupo  -  A equipe soma os pontos de seus integrantes em 7 perguntas por pessoa. A equipe vencedora avança a uma final individual de 6 médias, iniciada somente após autorização do professor.\nCompetição entre grupos  -  Primeira rodada com 7 perguntas por pessoa; seguintes com 2, uma fácil e uma média. dA pior equipe é eliminada a cada rodada, até restar uma. Não há final individual.",
+        "heading": "Modos de Competição"
+      }
+    }
+  ],
+  "technologies": [
+    {
+      "name": "JavaScript",
+      "icon": "assets/tools/nova-ferramenta-e3f173c5-9a18-4f68-a92e-39f73e8aaeb8.svg"
+    },
+    {
+      "name": "HTML",
+      "icon": "assets/tools/nova-ferramenta-8e8d6b79-f5a2-4bd2-a9bd-b06115cf0849.svg"
+    },
+    {
+      "name": "CSS",
+      "icon": "assets/tools/nova-ferramenta-9cd36433-7e51-4508-9876-1efcc615ff82.svg"
+    },
+    {
+      "name": "GitHub",
+      "icon": "assets/tools/nova-ferramenta-5c938410-02b8-4384-a912-d06b84d450b5.svg"
+    },
+    {
+      "name": "Cloudflare",
+      "icon": "assets/tools/nova-ferramenta-49d44fef-e633-47b6-825c-1abddd390aaf.svg"
+    },
+    {
+      "name": "Codex",
+      "icon": "assets/tools/nova-ferramenta-146f451c-1836-4062-8122-96e5dac459d6.svg"
+    }
+  ],
+  "image": "assets/projects/seven-puzzles-cf25fe7c-8320-4846-b5a3-f4da3a512474.png",
+  "imageAlt": "Print do site",
+  "site": "https://seven-puzzles.in-implementation.workers.dev/",
+  "github": "https://github.com/Elton-code7/Seven-Puzzles",
+  "imageWidth": 1920,
+  "imageHeight": 962,
+  "_en": {
+    "imageAlt": "Screenshot of the website"
+  },
+  "_source": {
+    "imageAlt": "Print do site"
+  }
 }];
 const LANGUAGES = {level:'',note:''};
 const CERTIFICATES = [];
