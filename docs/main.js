@@ -30,6 +30,19 @@ function glassFolder(box,label,count,items,open,meta,t){
  return hit
 }
 
+// O diálogo ocupa a camada superior do navegador. O mesmo cursor acompanha
+// os diálogos aninhados e volta ao nível anterior ao fechar cada um.
+function openArchiveDialog(dialog){
+ dialog.showModal();
+ if(!fine.matches || cur.style.display!=='block')return;
+ const previous=cur.parentElement;
+ dialog.append(cur);
+ dialog.classList.add('archive-cursor');
+ dialog.addEventListener('close',()=>{
+  dialog.classList.remove('archive-cursor');
+  if(cur.parentElement===dialog)(previous.matches('dialog[open]')?previous:document.body).append(cur);
+ },{once:true});
+}
 // Cada pasta conserva seu grupo, filtros e estado de abertura de forma independente.
 function mountFolder(root,kind,collection) {
  const t=(pt,en)=>document.documentElement.lang==='en'?en:pt;
@@ -68,7 +81,7 @@ function mountFolder(root,kind,collection) {
  const thumbnails=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){thumbnails.unobserve(entry.target);drawCertificateThumbnail(entry.target,entry.target.dataset.document,t)}});
  let page=0,pages=1,showAll=true;
  function openGallery(){
-  render();face.setAttribute('data-open','');front.setAttribute('aria-expanded','true');panel.showModal();close.focus()
+  render();face.setAttribute('data-open','');front.setAttribute('aria-expanded','true');openArchiveDialog(panel);close.focus()
  }
  panel.onclose=()=>{face.removeAttribute('data-open');front.setAttribute('aria-expanded','false');front.focus({preventScroll:true});thumbnails.disconnect();sheets.replaceChildren()};
  panel.onclick=e=>{if(e.target===panel&&!inside(panel,e))panel.close()};
@@ -104,7 +117,7 @@ function mountFolder(root,kind,collection) {
  function archivePreview(p,trigger,certificate,{make,button,picture,tech,t}){
   const d=make('dialog','','archive-preview'),back=button(t('Fechar','Close')+' ×',()=>d.close()),heading=make('h3',p.title);
   back.className='glass-x preview-close';back.ariaLabel=t('Fechar','Close');back.textContent='×';d.setAttribute('aria-label',p.title);d.classList.add(certificate?'certificate-dialog':'project-dialog');d.append(back,heading);const img=certificate?null:picture(p);if(img){
-   const zoom=button('',()=>{const full=make('dialog','','archive-zoom');full.ariaLabel=p.title;full.append(img.cloneNode());document.body.append(full);full.onclose=()=>{full.remove();zoom.focus()};full.onclick=()=>full.close();full.showModal()});
+   const zoom=button('',()=>{const full=make('dialog','','archive-zoom');full.ariaLabel=p.title;full.append(img.cloneNode());document.body.append(full);full.onclose=()=>{full.remove();zoom.focus()};full.onclick=()=>full.close();openArchiveDialog(full)});
    zoom.className='project-zoom';zoom.ariaLabel=t('Ampliar imagem','Enlarge image');zoom.append(img);d.append(zoom)
   }
   d.append(make('p',p.description),make('small',certificate?[p.institution,p.date].filter(Boolean).join(' · '):[p.category,tech(p)].filter(Boolean).join(' / ')));
@@ -120,7 +133,7 @@ function mountFolder(root,kind,collection) {
    if(/^https?:\/\//i.test(p.validation))link(t('Validar certificado','Verify certificate'),p.validation);
   }
   if(!certificate){const info=make('div','','project-info'),actions=make('div','','project-links');actions.append(...d.querySelectorAll('a'));info.append(heading,...d.querySelectorAll('p,small'),actions);d.append(info)}
-  document.body.append(d);d.onclose=()=>{d.remove();trigger.focus()};d.onclick=e=>{if(e.target===d&&!inside(d,e))d.close()};d.showModal();back.focus()
+  document.body.append(d);d.onclose=()=>{d.remove();trigger.focus()};d.onclick=e=>{if(e.target===d&&!inside(d,e))d.close()};openArchiveDialog(d);back.focus()
  }
  function inside(node,e){const r=node.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}
 
@@ -633,7 +646,9 @@ function updateCursor(time){
  if(locked?.matches('.project-title-link,.archive-folder,.archive-card'))locked=null;
  const region=hit?.closest('[data-cursor]');
  // Parado, o cursor assume o átomo; em movimento mantém as formas originais por seção.
- shapeCursor(locked?'spiral':time-lastMove>850?'orbit':region?.dataset.cursor||'hole');
+ const sheet=hit?.closest('.archive-cursor .archive-card:not(.glass-empty),.archive-cursor .project-zoom');
+ if(sheet)locked=null;
+ shapeCursor(locked||sheet?'spiral':time-lastMove>850?'orbit':region?.dataset.cursor||'hole');
  cur.classList.toggle('locked',!!locked);
  cur.classList.toggle('menu-target',!!locked?.closest('#menu'));
  let r=locked?.getBoundingClientRect();

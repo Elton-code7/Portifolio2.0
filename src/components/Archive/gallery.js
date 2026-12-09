@@ -1,3 +1,16 @@
+// O diálogo ocupa a camada superior do navegador. O mesmo cursor acompanha
+// os diálogos aninhados e volta ao nível anterior ao fechar cada um.
+function openArchiveDialog(dialog){
+ dialog.showModal();
+ if(!fine.matches || cur.style.display!=='block')return;
+ const previous=cur.parentElement;
+ dialog.append(cur);
+ dialog.classList.add('archive-cursor');
+ dialog.addEventListener('close',()=>{
+  dialog.classList.remove('archive-cursor');
+  if(cur.parentElement===dialog)(previous.matches('dialog[open]')?previous:document.body).append(cur);
+ },{once:true});
+}
 // Cada pasta conserva seu grupo, filtros e estado de abertura de forma independente.
 function mountFolder(root,kind,collection) {
  const t=(pt,en)=>document.documentElement.lang==='en'?en:pt;
@@ -36,7 +49,7 @@ function mountFolder(root,kind,collection) {
  const thumbnails=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){thumbnails.unobserve(entry.target);drawCertificateThumbnail(entry.target,entry.target.dataset.document,t)}});
  let page=0,pages=1,showAll=true;
  function openGallery(){
-  render();face.setAttribute('data-open','');front.setAttribute('aria-expanded','true');panel.showModal();close.focus()
+  render();face.setAttribute('data-open','');front.setAttribute('aria-expanded','true');openArchiveDialog(panel);close.focus()
  }
  panel.onclose=()=>{face.removeAttribute('data-open');front.setAttribute('aria-expanded','false');front.focus({preventScroll:true});thumbnails.disconnect();sheets.replaceChildren()};
  panel.onclick=e=>{if(e.target===panel&&!inside(panel,e))panel.close()};

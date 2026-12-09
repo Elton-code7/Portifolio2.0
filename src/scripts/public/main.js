@@ -442,7 +442,9 @@ function updateCursor(time){
  if(locked?.matches('.project-title-link,.archive-folder,.archive-card'))locked=null;
  const region=hit?.closest('[data-cursor]');
  // Parado, o cursor assume o átomo; em movimento mantém as formas originais por seção.
- shapeCursor(locked?'spiral':time-lastMove>850?'orbit':region?.dataset.cursor||'hole');
+ const sheet=hit?.closest('.archive-cursor .archive-card:not(.glass-empty),.archive-cursor .project-zoom');
+ if(sheet)locked=null;
+ shapeCursor(locked||sheet?'spiral':time-lastMove>850?'orbit':region?.dataset.cursor||'hole');
  cur.classList.toggle('locked',!!locked);
  cur.classList.toggle('menu-target',!!locked?.closest('#menu'));
  let r=locked?.getBoundingClientRect();

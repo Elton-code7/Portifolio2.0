@@ -98,3 +98,7 @@ body:has(.glass-dialog[open]){overflow:hidden}
 [data-collection=certificates] .glass-pvw img{object-fit:contain}
 
 @media(hover:hover) and (pointer:fine){.glass-gf,.glass-gf button,.glass-gf .glass-sheet{cursor:none}}
+
+@media(hover:hover) and (pointer:fine){
+ dialog.archive-cursor,dialog.archive-cursor *,dialog.archive-cursor::backdrop{cursor:none!important}
+}
