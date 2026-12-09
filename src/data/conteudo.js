@@ -96,8 +96,7 @@ const TOOLS = [
     "monochrome": false
   }
 ];
-const PROJECTS = [
-{
+const PROJECTS = [{
   "id": "seven-puzzles",
   "title": "Seven Puzzles",
   "description": "Seven Puzzles é um quiz de lógica e circuitos digitais pensado para uso em sala de aula.",
@@ -223,17 +222,9 @@ const PROJECTS = [
   "github": "https://github.com/Elton-code7/Portifolio2.0",
   "imageWidth": 1903,
   "imageHeight": 988
-},
-{
-  "id": "novo-projeto",
-  "title": "Novo projeto",
-  "description": "",
-  "details": [],
-  "technologies": [],
-  "image": "",
-  "imageAlt": "",
-  "site": "",
-  "github": ""
+,
+"_en": {"imageAlt":""},
+"_source": {"imageAlt":"Print do site"},
 }];
 const LANGUAGES = {level:"A1",note:"Habilidades básicas de leitura e escrita; aprimoramento ativo da conversação.",
 "_en": {"note":" Basic reading and writing skills; actively improving conversation."},
