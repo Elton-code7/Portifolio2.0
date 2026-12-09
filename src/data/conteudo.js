@@ -223,6 +223,17 @@ const PROJECTS = [
   "github": "https://github.com/Elton-code7/Portifolio2.0",
   "imageWidth": 1903,
   "imageHeight": 988
+},
+{
+  "id": "novo-projeto",
+  "title": "Novo projeto",
+  "description": "",
+  "details": [],
+  "technologies": [],
+  "image": "",
+  "imageAlt": "",
+  "site": "",
+  "github": ""
 }];
 const LANGUAGES = {level:"A1",note:"Habilidades básicas de leitura e escrita; aprimoramento ativo da conversação.",
 "_en": {"note":" Basic reading and writing skills; actively improving conversation."},
