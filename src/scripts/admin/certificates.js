@@ -1,0 +1,5 @@
+// Campos e anexos do editor de certificados. O estado e os controles de edição são os mesmos do painel.
+function certificateEditor(){return `<div class="panel"><div class="row"><h2>Certificados</h2><button class="btn pri" data-a="add" data-l="certificates">+ Adicionar</button></div>${D.certificates.map((c,i)=>{
+ const b='certificates.'+i+'.';
+ return `<div class="card"><div class="row"><b>${esc(c.title)}</b><div>${mv('certificates',i)}</div></div><div class="grid">${F('Título',b+'title')}${F('Instituição',b+'institution')}${F('Data de emissão',b+'date',{kind:'date'})}${F('Descrição',b+'description',{rows:3})}${F('Link de validação',b+'validation',{link:1})}${flag('Publicado',b+'published',c.published!==false)}
+ ${['image','document'].map(key=>`<label class="f"><span>${key==='image'?'Imagem':'PDF'}</span><input type="file" data-a="certfile" data-key="${key}" data-i="${i}" accept="${key==='image'?'image/*':'application/pdf'}"><small>${esc(c[key])}</small></label>`).join('')}</div></div>`}).join('')}${saveBar('certificates')}</div>`}

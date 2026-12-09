@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-es-2-admin",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": true,
+  "assets": {"directory":"./cloudflare/public", "binding":"ASSETS", "run_worker_first":true, "html_handling":"none"},
+  "vars": {"GITHUB_REPO":"Elton-code7/Portifolio2.0", "GITHUB_BRANCH":"main"},
+  "durable_objects": {"bindings":[{"name":"ADMIN_STATE","class_name":"AdminState"}]},
+  "migrations": [{"tag":"v1","new_sqlite_classes":["AdminState"]}]
+}

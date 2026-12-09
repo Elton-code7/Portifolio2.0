@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Projeto — ES</title>
+<!-- Aplica o tema antes da primeira pintura, inclusive ao abrir arquivos localmente. -->
+<script>
+try{const theme=new URLSearchParams(location.search).get('tema');if(theme==='pastel'||theme==='preto')localStorage.setItem('tema3',theme);if((theme||localStorage.getItem('tema3'))==='pastel')document.documentElement.dataset.t='pastel';}catch{}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link id="fav" rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body class="project-page" data-cursor="star">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sgD" gradientUnits="userSpaceOnUse" x1="6" x2="100"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#ffcd8c"/><stop offset="1" stop-color="#eb823c"/></linearGradient><linearGradient id="sgP" gradientUnits="userSpaceOnUse" x1="6" x2="100"><stop offset="0" stop-color="#e882b4"/><stop offset=".4" stop-color="#b496f0"/><stop offset=".75" stop-color="#82d2be"/><stop offset="1" stop-color="#fabe96"/></linearGradient></defs></svg>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<header><a class="logo" href="./" aria-label="Voltar ao início"><svg class="sig" viewBox="0 0 120 88" aria-hidden="true"><path class="st" pathLength="1" d="M44 22C38 10 18 10 16 25C14 36 28 38 38 36C24 37 10 47 15 58C20 69 42 67 54 54C66 41 90 44 90 20C90 8 68 8 68 20C68 32 99 38 99 52C99 66 82 72 62 70C46 68.4 24 78 6 74"/></svg><span class="sr-only">ES</span></a><div class="themes" id="themes"><button id="theme-toggle" type="button" aria-label="Ativar tema claro"><span class="sun" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span><span class="moon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg></span></button></div></header>
+<main>
+ <a class="project-back" data-back href="./"><span>Voltar aos projetos</span><b aria-hidden="true"></b></a>
+ <div class="tag">PROJETO EM DETALHE</div>
+ <h1 class="project-heading" id="project-title">Detalhes do projeto</h1>
+ <p class="project-summary" id="project-summary"></p>
+ <div class="project-actions" id="project-links"></div>
+ <figure class="project-figure" id="project-figure"></figure>
+ <div class="project-body" id="project-body"></div>
+ <noscript>Ative o JavaScript para visualizar os detalhes deste projeto.</noscript>
+</main>
+<!-- Ampliação na própria página: X, clique no fundo ou Escape fecham a imagem. -->
+<dialog id="image-viewer" class="image-viewer" aria-label="Imagem ampliada do projeto">
+ <div class="image-viewer-content">
+  <button id="image-close" class="image-close" type="button" aria-label="Fechar imagem ampliada" autofocus>×</button>
+  <img id="image-full" alt="">
+ </div>
+</dialog>
+<!-- Conteúdo compartilhado: editar aqui atualiza os cartões e os detalhes. -->
+<script src="conteudo.js"></script>
+<script src="i18n-en.js"></script><script src="i18n.js"></script>
+<script src="projeto.js"></script>
+</body>
+</html>
+

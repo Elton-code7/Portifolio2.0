@@ -1,0 +1,7 @@
+// TOTP RFC 6238: chave Base32, SHA-1, 6 dígitos, janela de 30 segundos.
+const encoder=new TextEncoder();
+export async function digest(value){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(String(value))))].map(x=>x.toString(16).padStart(2,'0')).join('');}
+export async function equal(a,b){const x=await digest(a),y=await digest(b);let diff=0;for(let i=0;i<x.length;i++)diff|=x.charCodeAt(i)^y.charCodeAt(i);return diff===0;}
+export function base32(secret){let bits=0,value=0,out=[];for(const c of secret.toUpperCase().replace(/=+$/,'')){const n='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c);if(n<0)throw Error('Chave TOTP inválida');value=(value<<5)|n;bits+=5;if(bits>=8){bits-=8;out.push((value>>>bits)&255)}}return new Uint8Array(out);}
+export async function otp(secret,step){const counter=new ArrayBuffer(8);new DataView(counter).setBigUint64(0,BigInt(step));const key=await crypto.subtle.importKey('raw',base32(secret),{name:'HMAC',hash:'SHA-1'},false,['sign']);const bytes=new Uint8Array(await crypto.subtle.sign('HMAC',key,counter)),offset=bytes[19]&15;const n=((bytes[offset]&127)<<24)|(bytes[offset+1]<<16)|(bytes[offset+2]<<8)|bytes[offset+3];return String(n%1000000).padStart(6,'0');}
+export async function verifyOTP(secret,code,last=-1,now=Date.now()){if(!/^\d{6}$/.test(String(code)))return -1;const step=Math.floor(now/30000);for(const delta of [0,-1,1]){const candidate=step+delta;if(candidate>last&&await equal(await otp(secret,candidate),code))return candidate}return -1;}

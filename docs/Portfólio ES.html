@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- Edite a apresentação, formação, proficiência, projetos e ferramentas em src/data/conteudo.js.
+     As redes e o email ficam em PORTFOLIO_LINKS, em src/scripts/public/main.js.
+     Consulte scripts/resources.mjs para o mapeamento entre as URLs públicas e as fontes. -->
+<head>
+<meta charset="utf-8">
+<script>
+// CARREGAMENTO: oculta a restauração de rolagem atrás da logo, antes da primeira pintura.
+// A posição é salva por página e por aba. Só é reaplicada em um recarregamento.
+(() => {
+ const root=document.documentElement;
+ const key='portfolio-scroll:'+location.pathname;
+ let saved=null,finishing=false,ready=false;
+ try{
+  const incoming=new URL(location.href),requested=incoming.searchParams.get('tema');
+  if(requested==='pastel'||requested==='preto'){
+   root.dataset.t=requested==='pastel'?'pastel':'';
+   localStorage.setItem('tema3',requested);
+   incoming.searchParams.delete('tema');history.replaceState(history.state,'',incoming.href);
+  }
+  const theme=localStorage.getItem('tema3');if(theme==='pastel')root.dataset.t='pastel';
+  if(['reload','back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type)){
+   const value=JSON.parse(sessionStorage.getItem(key)||'null');
+   if(value&&Number.isFinite(value.y)&&value.y>=0)saved=value;
+  }
+ }catch{}
+ root.classList.add('is-loading');
+ window.portfolioRestoreY=saved?.y||0;
+ const previousRestoration=history.scrollRestoration;
+ if(saved)history.scrollRestoration='manual';
+ function save(){
+  if(!ready)return;
+  try{sessionStorage.setItem(key,JSON.stringify({y:scrollY}));}catch{}
+ }
+ // Não sobrescreve a posição antiga com zero enquanto a página ainda está carregando.
+ let scrollSaveTimer;
+ addEventListener('scroll',()=>{clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(save,150)},{passive:true});
+ addEventListener('pagehide',save);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+ // Evita mover o conteúdo escondido enquanto a tela de carregamento estiver aberta.
+ const scrollLock=new AbortController();
+ for(const type of ['wheel','touchmove'])addEventListener(type,e=>e.preventDefault(),{passive:false,signal:scrollLock.signal});
+ // Aguarda o desenho real da assinatura, mesmo quando os arquivos carregam do cache.
+ const logoFinished=new Promise(resolve=>{
+  const watch=()=>requestAnimationFrame(()=>{
+   const path=document.querySelector('#page-loader .st');
+   const animations=path?.getAnimations().filter(a=>a.animationName==='sigdraw')||[];
+   if(animations.length)Promise.allSettled(animations.map(a=>a.finished)).then(resolve);
+   else resolve(); // CSS indisponível ou animações desativadas: não bloquear a página.
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
+ });
+ window.finishPortfolioLoad=async()=>{
+  if(finishing||ready)return;finishing=true;
+  if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward')await logoFinished;
+  if(saved)scrollTo({top:saved.y,left:0,behavior:'instant'});
+  // Espera o navegador aplicar a posição e pintar os efeitos antes de revelar o conteúdo.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   root.classList.remove('is-loading');
+   ready=true;scrollLock.abort();history.scrollRestoration=previousRestoration;save();
+   dispatchEvent(new Event('portfolio-ready'));
+   document.getElementById('page-loader')?.setAttribute('aria-hidden','true');
+   dispatchEvent(new Event('scroll'));
+  }));
+ };
+ // Salvaguarda: uma fonte, imagem ou erro de script nunca deixa a tela presa na logo.
+ setTimeout(()=>window.finishPortfolioLoad(),6000);
+ // Voltar pelo histórico com bfcache não precisa exibir o carregamento outra vez.
+ addEventListener('pageshow',e=>{if(e.persisted){root.classList.remove('is-loading');ready=true;scrollLock.abort();save()}});
+})();
+
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ES Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link id="fav" rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<!-- Estilos: paletas, layout, componentes, animações e adaptações para celular. -->
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sgD" gradientUnits="userSpaceOnUse" x1="6" x2="100"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#ffcd8c"/><stop offset="1" stop-color="#eb823c"/></linearGradient><linearGradient id="sgP" gradientUnits="userSpaceOnUse" x1="6" x2="100"><stop offset="0" stop-color="#e882b4"/><stop offset=".4" stop-color="#b496f0"/><stop offset=".75" stop-color="#82d2be"/><stop offset="1" stop-color="#fabe96"/></linearGradient></defs></svg>
+<!-- Tela temporária: só a logo pulsa enquanto a posição anterior é restaurada. -->
+<div id="page-loader" role="status" aria-label="Carregando portfólio"><span class="loading-logo" aria-hidden="true"><svg class="sig" viewBox="0 0 120 88" aria-hidden="true"><path class="st" pathLength="1" d="M44 22C38 10 18 10 16 25C14 36 28 38 38 36C24 37 10 47 15 58C20 69 42 67 54 54C66 41 90 44 90 20C90 8 68 8 68 20C68 32 99 38 99 52C99 66 82 72 62 70C46 68.4 24 78 6 74"/></svg></span></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<!-- Cabeçalho da abertura: acompanha a página ao rolar, sem sobrepor as outras seções. -->
+<header>
+  <a class="logo" href="#inicio" data-cursor="spiral" aria-label="Voltar ao início"><svg class="sig" viewBox="0 0 120 88" aria-hidden="true"><path class="st" pathLength="1" d="M44 22C38 10 18 10 16 25C14 36 28 38 38 36C24 37 10 47 15 58C20 69 42 67 54 54C66 41 90 44 90 20C90 8 68 8 68 20C68 32 99 38 99 52C99 66 82 72 62 70C46 68.4 24 78 6 74"/></svg><span class="sr-only">ES</span></a>
+  <div class="themes" id="themes">
+    <button id="theme-toggle" type="button" aria-label="Ativar tema claro"><span class="sun" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span><span class="moon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg></span></button>
+  </div>
+</header>
+
+<!-- Navegação entre seções; não interfere na rolagem manual. -->
+<nav class="menu" id="menu" data-cursor="spiral">
+  <a href="#inicio" class="on"><i>Início</i><b></b></a>
+  <a href="#sobre"><i>Sobre</i><b></b></a>
+  <a href="#ferramentas"><i>Ferramentas</i><b></b></a>
+  <a href="#projetos"><i>Projetos</i><b></b></a>
+  <a href="#certificacoes"><i>Certificações</i><b></b></a>
+  <a href="#contato"><i>Contato</i><b></b></a>
+</nav>
+
+<!-- ABERTURA: nome, subtítulo e canvas do buraco negro. -->
+<section id="inicio" data-cursor="hole">
+  <canvas id="bh"></canvas>
+  <div class="hero-t"><h1 class="elastic-text">Elton Silva</h1><p class="elastic-text">Estudante de Sistemas</p>
+    <!-- Links vêm de PORTFOLIO_LINKS, compartilhados com o contato no rodapé. -->
+    <nav class="hero-socials" aria-label="Redes sociais">
+      <a data-link="linkedin" aria-label="Abrir LinkedIn de Elton Silva" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96C2 21.32 2.69 22 3.55 22h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.46 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.29 10.85H15.8v-4.64c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.72H9.53V9.2h2.83v1.3h.04c.4-.76 1.36-1.55 2.8-1.55 3 0 3.55 1.98 3.55 4.55v5.25Z"/></svg></a>
+      <a data-link="instagram" aria-label="Abrir Instagram de Elton Silva" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a data-link="github" aria-label="Abrir GitHub de Elton Silva" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82c.85 0 1.71.12 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+    </nav>
+  </div>
+</section>
+<!-- SOBRE: edite o parágrafo com sua apresentação. -->
+<section id="sobre" data-cursor="orbit">
+  <div class="tag">01 — SOBRE</div>
+  <h2>Quem sou eu</h2>
+  <div class="about-panel" id="about-panel"></div>
+  <div class="education"><h3>Formação</h3><div id="education-list"></div></div>
+</section>
+<!-- FERRAMENTAS: os itens são editados em TOOLS, no arquivo conteudo.js. -->
+<section id="ferramentas" data-cursor="orbit">
+  <div class="tag">02 — FERRAMENTAS</div>
+  <h2>Ferramentas que <strong>utilizo</strong></h2>
+  <div class="tools-marquee" id="tools-marquee" role="region" aria-label="Ferramentas que utilizo">
+    <div class="tools-track" id="tools-track"></div>
+  </div>
+</section>
+<!-- PROJETOS: os dados editáveis estão no array PROJECTS. -->
+<section id="projetos" data-cursor="star">
+  <div class="tag">03 — PROJETOS</div>
+  <h2>Trabalhos</h2>
+  <!-- Os cartões são montados a partir de PROJECTS em conteudo.js. Não duplique HTML aqui. -->
+  <div id="archive" class="folder-row"></div>
+</section>
+<!-- CONTATO: redes, navegação e assinatura em partículas. -->
+<section id="certificacoes" data-cursor="star">
+  <div class="tag">04 — CERTIFICAÇÕES</div><h2>Certificações</h2>
+  <div id="certificate-archive" class="folder-row"></div>
+</section>
+<section id="contato" data-cursor="wave">
+  <div class="tag">05 — CONTATO</div>
+  <h2>Vamos conversar</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="l">Entre em contato pelo Email</p>
+      <div class="email-actions"><a id="contact-address" href="mailto:eltonhenriquedasilva72@gmail.com">eltonhenriquedasilva72@gmail.com</a><button class="btn" id="copy-email" type="button" aria-label="Copiar email" title="Copiar email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg></button></div>
+    </div>
+    <div><h3>Navegação</h3><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#ferramentas">Ferramentas</a><a href="#projetos">Projetos</a><a href="#certificacoes">Certificações</a></div>
+    <div><h3>Contato</h3><a data-link="linkedin">LinkedIn</a><a data-link="github">GitHub</a><a data-link="instagram">Instagram</a></div>
+  </div>
+  <p class="copyright">© 2026 Elton Silva</p>
+  <div class="footer-name name-effect" role="img" aria-label="Elton Silva"><span>Elton Silva</span><canvas class="name-canvas" aria-hidden="true"></canvas></div>
+</section>
+
+<div class="scroll-blur" aria-hidden="true"></div>
+<div id="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="conteudo.js"></script>
+<script src="i18n-en.js"></script><script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
+
+
