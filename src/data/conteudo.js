@@ -310,7 +310,7 @@ const CODES = [
     "language": "C",
     "technologies": [],
     "github": "https://github.com/Elton-code7/Programming-in-C",
-    "image": "assets/codes/c6080aa9-5b69-4aa5-8274-43bd832f070e.png",
+    "image": "assets/codes/cbbe19e5-c463-4510-ae8d-e805d804c43f.png",
     "published": true,
     "_en": {
       "title": "Pragrammin in C",
