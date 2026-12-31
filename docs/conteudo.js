@@ -302,5 +302,23 @@ const CODES = [
       "Docker Compose"
     ],
     "published": true
+  },
+  {
+    "id": "779b0d7f-b145-4032-8eff-7b4c51a7d2b4",
+    "title": "Programação em C",
+    "description": "Exercícios, provas e projetos em C, desenvolvidos durante meus dois primeiros semestres de estudos em programação.",
+    "language": "C",
+    "technologies": [],
+    "github": "https://github.com/Elton-code7/Programming-in-C",
+    "image": "assets/codes/c6080aa9-5b69-4aa5-8274-43bd832f070e.png",
+    "published": true,
+    "_en": {
+      "title": "Pragrammin in C",
+      "description": "Exercises, tests and projects in C, developed during my first two semesters of programming studies."
+    },
+    "_source": {
+      "title": "Programação em C",
+      "description": "Exercícios, provas e projetos em C, desenvolvidos durante meus dois primeiros semestres de estudos em programação."
+    }
   }
 ];
